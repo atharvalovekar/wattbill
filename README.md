@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/atharvalovekar/wattbill/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/wattbill/actions/workflows/ci.yml)
 
-JavaScript (ES modules, no framework) · Node test runner · static site
+**Live demo:** https://atharvalovekar.github.io/wattbill/
+
+JavaScript (ES modules, no framework) · Node test runner · static site on GitHub Pages
 
 **Find where a Maharashtra factory, shop or hospital overpays on its MSEDCL power bill, and price each fix.**
 
