@@ -1,12 +1,12 @@
-# TariffBench
+# Wattbill
 
-[![CI](https://github.com/atharvalovekar/tariffbench/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/tariffbench/actions/workflows/ci.yml)
+[![CI](https://github.com/atharvalovekar/wattbill/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/wattbill/actions/workflows/ci.yml)
 
 JavaScript (ES modules, no framework) · Node test runner · static site
 
 **Find where a Maharashtra factory, shop or hospital overpays on its MSEDCL power bill, and price each fix.**
 
-MSEDCL bills industrial and commercial connections on kVAh, with a demand charge that never drops below a share of the contract demand, and, since July 2025, time-of-day rates that add 25% to the energy charge from 17:00 to midnight and take 15–30% off from 09:00 to 17:00 (MERC Case No. 75 of 2025). Most small plants never re-check their contract demand or power factor, and solar sellers quote savings without looking at the bill. TariffBench rebuilds the bill from the tariff order and works out, in rupees, what each change is worth.
+MSEDCL bills industrial and commercial connections on kVAh, with a demand charge that never drops below a share of the contract demand, and, since July 2025, time-of-day rates that add 25% to the energy charge from 17:00 to midnight and take 15–30% off from 09:00 to 17:00 (MERC Case No. 75 of 2025). Most small plants never re-check their contract demand or power factor, and solar sellers quote savings without looking at the bill. Wattbill rebuilds the bill from the tariff order and works out, in rupees, what each change is worth.
 
 ## What it does
 
@@ -22,7 +22,7 @@ MSEDCL bills industrial and commercial connections on kVAh, with a demand charge
 
 `npm test` recomputes two bills that MSEDCL itself publishes as samples and compares every line:
 
-| Sample bill (mahadiscom.in) | Printed | TariffBench |
+| Sample bill (mahadiscom.in) | Printed | Wattbill |
 |---|---|---|
 | HT-IA industry, Dec 2025 (280 kVA contract, 21,121 kVAh) | ₹3,54,798.96 | ₹3,54,798.96 (every line equal) |
 | LT-V(B) industry, Nov 2025 | ₹10,240 (rounded) | ₹10,240 (rounded) |
