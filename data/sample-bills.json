@@ -1,0 +1,27 @@
+{
+  "_note": "Inputs and printed totals transcribed from MSEDCL's own published sample bills. Names and consumer numbers left out.",
+  "bills": [
+    {
+      "id": "msedcl-ht-ia-dec-2025",
+      "source": "https://www.mahadiscom.in/wp-content/uploads/2026/01/510_202512_normal.pdf",
+      "printed": { "totalCurrentBill": 354798.96, "demand": 126000.00, "energy": 183330.28, "wheeling": 15629.54, "tod": -2250.29, "fac": 2112.10, "electricityDuty": 24361.62, "taxOnSale": 5615.71, "billedDemand": 210 },
+      "input": {
+        "category": "HT-IA", "month": "2025-12", "contractDemand": 280, "recordedMD": 123,
+        "kWh": 20128, "kVAh": 21121,
+        "todKVAh": { "night": 0, "morning": 0, "solar": 7825, "peak": 6788 },
+        "facPaise": 10, "toseArea": "other"
+      },
+      "notes": "Night and morning zone units are not legible on the PDF; their ToD rate is 0%, so they do not change the bill. Solar and peak units back-solved from the printed ToD amounts and shares (37.05%, 32.14%)."
+    },
+    {
+      "id": "msedcl-lt-vb-nov-2025",
+      "source": "https://www.mahadiscom.in/wp-content/uploads/2025/11/Mahavitaran-LTIP-E-Bill-2511-for-web.pdf",
+      "printed": { "totalRounded": 10240, "demand": 9600.00, "energy": 519.92, "wheeling": 93.13, "tod": 12.80, "taxOnSale": 11.52, "billedDemand": 24 },
+      "input": {
+        "category": "LT-V-B-ii", "month": "2025-11", "contractDemand": 61, "recordedMD": 1.28,
+        "kWh": 64, "kVAh": 67, "todAmountOverride": 12.80, "facPaise": 0, "edPct": 0, "tosePaise": 18
+      },
+      "notes": "This bill still uses the pre-2025 ToD zones (printed as Rs/unit), so the printed ToD amount is passed in. Electricity duty is 0% on this sample; tax on sale is 18 paise, the rate before 1 Dec 2025."
+    }
+  ]
+}

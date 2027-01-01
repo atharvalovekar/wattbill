@@ -1,0 +1,9 @@
+{
+  "name": "tariffbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MSEDCL power bill check for factories and shops: bill audit, contract demand, power factor, time-of-day and rooftop solar savings.",
+  "scripts": { "test": "node --test test/*.test.js", "benchmark": "node scripts/benchmark.js", "build": "node scripts/build-site.js" },
+  "license": "MIT"
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TariffBench · Where your MSEDCL power bill leaks</title>
+<meta name="description" content="Check a Maharashtra (MSEDCL) industrial or commercial power bill against MERC's March 2026 tariff order. See what you pay for unused demand, poor power factor and peak hours, and what rooftop solar would really save.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>TariffBench</div>
+  <nav><a href="#check">Check a bill</a><a href="#levers">Savings</a><a href="#sources">Sources</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">For MSEDCL industrial and commercial connections</p>
+    <h1>Your power bill has a <em>meter</em>.<br>We read the rest of it.</h1>
+    <p class="lede">Paste six numbers from your MSEDCL bill. TariffBench rebuilds the bill line by line from MERC's March 2026 tariff order, shows where the money leaks, and prices each fix: contract demand, power factor, peak-hour shifting and rooftop solar.</p>
+    <p class="proof">Checked against MSEDCL's own published sample bills: the HT bill matches to the paisa.</p>
+  </div>
+  <div class="dial-wrap" aria-hidden="true"><svg id="dial" viewBox="0 0 240 240"></svg><p class="dial-cap">Your day, as MSEDCL prices it</p></div>
+</section>
+
+<main>
+<section id="check" class="panel">
+  <div class="panel-head">
+    <h2>1 · Your bill</h2>
+    <div class="samples">
+      <span>Try a real sample:</span>
+      <button data-sample="ht" class="chip on">HT factory, Dec 2025</button>
+      <button data-sample="lt" class="chip">LT workshop, Nov 2025</button>
+    </div>
+  </div>
+  <form id="bill" class="grid" autocomplete="off">
+    <label class="wide">Tariff category<select name="category"></select></label>
+    <label>Bill month<input name="month" type="month" required></label>
+    <label>Contract demand <small>kVA</small><input name="contractDemand" type="number" step="any" min="0" required></label>
+    <label>Recorded max demand <small>kVA (MD)</small><input name="recordedMD" type="number" step="any" min="0" required></label>
+    <label>Highest MD, last 12 months <small>kVA</small><input name="highestMD" type="number" step="any" min="0"></label>
+    <label>Units <small>kWh</small><input name="kWh" type="number" step="any" min="0" required></label>
+    <label>Units <small>kVAh</small><input name="kVAh" type="number" step="any" min="0" required></label>
+    <fieldset class="wide tod">
+      <legend>kVAh by time of day <small>(from the ToD table on your bill)</small></legend>
+      <label>00–06<input name="tod_night" type="number" step="any" min="0"></label>
+      <label>06–09<input name="tod_morning" type="number" step="any" min="0"></label>
+      <label>09–17 solar<input name="tod_solar" type="number" step="any" min="0"></label>
+      <label>17–24 peak<input name="tod_peak" type="number" step="any" min="0"></label>
+    </fieldset>
+    <label>FAC <small>paise/unit</small><input name="facPaise" type="number" step="any"></label>
+    <label>Area<select name="toseArea"><option value="other">Other area</option><option value="city">City area</option></select></label>
+    <label>Electricity duty <small>% (blank = tariff default)</small><input name="edPct" type="number" step="any" min="0"></label>
+  </form>
+  <p class="hint" id="tod-note"></p>
+</section>
+
+<section class="panel split">
+  <div>
+    <h2>2 · The bill, rebuilt</h2>
+    <div id="receipt" class="receipt"></div>
+  </div>
+  <div>
+    <h2>Where it leaks</h2>
+    <div id="leaks" class="leaks"></div>
+  </div>
+</section>
+
+<section id="levers" class="panel">
+  <div class="panel-head">
+    <h2>3 · What each fix is worth in a year</h2>
+    <p class="hint">Priced at the tariff for each future month, assuming every month looks like this bill.</p>
+  </div>
+  <div class="total-band"><div><span class="big" id="nocapex">–</span><span class="cap">a year without buying anything</span></div><div><span class="big alt" id="solarnpv">–</span><span class="cap">25-year value of rooftop solar, after its cost</span></div></div>
+  <div class="levers">
+    <article class="lever" id="lv-cd">
+      <h3>Right-size contract demand</h3>
+      <p class="what"></p>
+      <label>Headroom over your highest MD <output></output><input type="range" name="headroom" min="0" max="30" step="1" value="10"></label>
+      <p class="worth"></p>
+    </article>
+    <article class="lever" id="lv-pf">
+      <h3>Fix power factor</h3>
+      <p class="what"></p>
+      <label>Target power factor <output></output><input type="range" name="targetPF" min="0.90" max="1" step="0.005" value="0.99"></label>
+      <p class="worth"></p>
+    </article>
+    <article class="lever" id="lv-tod">
+      <h3>Move work out of the evening peak</h3>
+      <p class="what"></p>
+      <label>Share of 17:00–24:00 use moved to 09:00–17:00 <output></output><input type="range" name="peakShare" min="0" max="60" step="5" value="20"></label>
+      <p class="worth"></p>
+    </article>
+    <article class="lever wide" id="lv-solar">
+      <h3>Rooftop solar, sized to what you use in solar hours</h3>
+      <div class="solar-grid">
+        <div class="controls">
+          <label>System size <output></output><input type="range" name="kWp" min="5" max="500" step="5" value="65"></label>
+          <button type="button" id="bestsize" class="chip">Find the best size</button>
+          <label>Installed cost <small>₹ per kWp</small><input type="number" name="capex" value="50000" step="1000"></label>
+          <label>Performance ratio <small>0.70–0.85</small><input type="number" name="pr" value="0.75" step="0.01" min="0.5" max="0.9"></label>
+          <label>Grid support charge <small>₹/unit generated</small><input type="number" name="gsc" value="1.42" step="0.01" min="0"></label>
+        </div>
+        <div><svg id="solarchart" viewBox="0 0 520 220" role="img" aria-label="Monthly solar generation against solar-hour use"></svg>
+          <p class="worth"></p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="panel limits">
+  <h2>What this does not do (yet)</h2>
+  <ul>
+    <li>Only MSEDCL tariffs are loaded. Tata Power, Adani, BEST and other states are not.</li>
+    <li>Open access is shown as the regulator's cross-subsidy surcharge (₹2.11/kWh for HT in FY 2026-27), not a full landed price.</li>
+    <li>Solar exports are valued at zero, so the solar figure is on the cautious side. Rooftop output uses NASA's 25-year sunshine data for Kalyan; your roof may differ.</li>
+    <li>The load factor incentive, prompt payment discount and arrears are left out.</li>
+  </ul>
+</section>
+
+<section id="sources" class="panel sources">
+  <h2>Sources</h2>
+  <ol id="srclist"></ol>
+</section>
+</main>
+<footer class="foot">Built by Atharva Lovekar · Figures are estimates for planning, not advice. Check any change with MSEDCL before applying.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

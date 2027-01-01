@@ -1,0 +1,93 @@
+{
+  "generated": "2027-01-01",
+  "bill": "msedcl-ht-ia-dec-2025",
+  "reproduction": {
+    "printed": 354798.96,
+    "computed": 354798.96,
+    "diff": 0
+  },
+  "annualCostFY27": 4390120,
+  "highestMD12m": 127,
+  "leaks": [
+    {
+      "id": "demand",
+      "title": "Paying for demand you did not use",
+      "amount": 52200,
+      "detail": "Billed 210 kVA (the 75% floor of your 280 kVA contract) but your meter peaked at 123 kVA."
+    },
+    {
+      "id": "pf",
+      "title": "Reactive power billed as energy",
+      "amount": 9354,
+      "detail": "Power factor 0.953: you were billed 993 kVAh more than the 20128 kWh you used."
+    },
+    {
+      "id": "peak",
+      "title": "Evening peak surcharge (17:00-24:00)",
+      "amount": 14730,
+      "detail": "6788 kVAh used in peak hours."
+    }
+  ],
+  "levers": {
+    "contractDemand": {
+      "applies": true,
+      "suggested": 140,
+      "saving": 729495
+    },
+    "powerFactor": {
+      "applies": true,
+      "currentPF": 0.9529851806259173,
+      "targetPF": 0.99,
+      "kVAhSavedPerMonth": 790,
+      "saving": 95786
+    },
+    "todShift": {
+      "applies": true,
+      "movedKVAhPerMonth": 1358,
+      "saving": 66515
+    },
+    "solar": {
+      "kWp": 100,
+      "capex": 5000000,
+      "firstYearGenKWh": 141178,
+      "selfUsedKWh": 89485,
+      "spilledKWh": 51693,
+      "firstYearSaving": 671319,
+      "paybackYears": 7.6,
+      "npv": 872917,
+      "specificYield": 1412
+    },
+    "solarBestSize": {
+      "kWp": 65,
+      "capex": 3250000,
+      "firstYearGenKWh": 91766,
+      "selfUsedKWh": 82006,
+      "spilledKWh": 9760,
+      "firstYearSaving": 612434,
+      "paybackYears": 5.4,
+      "npv": 2107778,
+      "specificYield": 1412
+    }
+  },
+  "noCapexSavingsPerYear": 891796,
+  "noCapexSavingsPct": 20.3,
+  "assumptions": {
+    "contractDemandHeadroom": 0.1,
+    "targetPF": 0.99,
+    "peakShare": 0.2,
+    "solar": {
+      "kWp": 100,
+      "pr": 0.75,
+      "capexPerKWp": 50000,
+      "gscPerUnit": 1.42,
+      "discount": 0.1,
+      "years": 25,
+      "degradation": 0.005
+    },
+    "sources": {
+      "capexPerKWp": "GreenTechLead, 25 Oct 2026: Rs 40-60 lakh for a 100 kW C&I rooftop system",
+      "gscPerUnit": "The Hitavada, 28 Mar 2026: Grid Support Charge Rs 1.42 (HT) reported from MERC's final review order; unit assumed per kWh generated"
+    }
+  },
+  "nasaSpecificYieldCheck": 1412
+}
