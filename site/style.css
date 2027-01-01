@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
   background-image:radial-gradient(circle at 1px 1px,rgba(27,34,48,.06) 1px,transparent 0);background-size:22px 22px}
 a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);position:sticky;top:0;background:rgba(243,238,228,.9);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--line)}
@@ -31,16 +31,16 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 48px}
 .samples{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
 .chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font:500 14px var(--sans);cursor:pointer;color:var(--ink)}
 .chip.on,.chip:hover{background:var(--ink);color:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
 .grid .wide{grid-column:span 2}
 label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
 label small,legend small{font-weight:400;color:var(--ink-2)}
-input,select{font:16px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
+input,select{width:100%;font:16px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
 input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
-fieldset.tod{grid-column:span 4;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 14px}
+fieldset.tod{grid-column:span 4;min-width:0;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 14px}
 legend{font-weight:600;font-size:14px;padding:0 6px}
 .hint{color:var(--ink-2);font-size:14px;margin:10px 0 0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .receipt{font:14px/1.5 var(--mono);background:var(--paper);padding:22px 22px 26px;border-radius:6px;position:relative;
   border-top:3px dashed var(--line);border-bottom:3px dashed var(--line)}
 .receipt .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:5px 0}
@@ -77,8 +77,8 @@ input[type=range]{accent-color:var(--amber);padding:0;border:none;background:non
 .foot{text-align:center;color:var(--ink-2);font-size:13px;padding:24px}
 @media (max-width:900px){
   .hero,.split,.total-band{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  fieldset.tod{grid-column:span 2;grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  fieldset.tod{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
   .levers{grid-template-columns:1fr}.lever.wide{grid-column:span 1}
   .solar-grid{grid-template-columns:1fr}
   .top nav{display:none}
