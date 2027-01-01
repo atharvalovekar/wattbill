@@ -69,3 +69,9 @@ test("best solar size is not oversized for the load", async () => {
   assert.ok(best.kWp > 5 && best.kWp < 100, `best ${best.kWp}`);
   assert.ok(best.npv > 0);
 });
+
+test("contract demand advice keeps a size-based category", () => {
+  const r = contractDemandLever({ ...lt.input, todAmountOverride: undefined, todKVAh: { night: 0, morning: 0, solar: 0, peak: 0 } }, "2026-04", 1.28);
+  assert.equal(r.suggested, 20);
+  assert.ok(r.heldByCategory);
+});

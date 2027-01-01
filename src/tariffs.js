@@ -34,15 +34,15 @@ export const CATEGORIES = {
     rates: [[600, 10.62, 0.74], [650, 10.35, 0.81], [700, 10.01, 0.82], [730, 9.18, 0.81], [750, 9.13, 0.80]],
   },
   "LT-V-B-ii": {
-    label: "LT V(B)(ii) Industry above 20 kW", supply: "LT", kind: "industrial",
+    label: "LT V(B)(ii) Industry above 20 kW", supply: "LT", kind: "industrial", minDemand: 20,
     rates: [[400, 7.76, 1.39], [420, 7.66, 1.52], [440, 7.50, 1.55], [460, 7.48, 1.54], [480, 7.51, 1.51]],
   },
   "LT-II-B": {
-    label: "LT II(B) Commercial 20-50 kW", supply: "LT", kind: "commercial",
+    label: "LT II(B) Commercial 20-50 kW", supply: "LT", kind: "commercial", minDemand: 20,
     rates: [[525, 12.83, 1.39], [550, 12.40, 1.52], [575, 12.29, 1.55], [600, 11.98, 1.54], [625, 11.93, 1.51]],
   },
   "LT-II-C": {
-    label: "LT II(C) Commercial above 50 kW", supply: "LT", kind: "commercial",
+    label: "LT II(C) Commercial above 50 kW", supply: "LT", kind: "commercial", minDemand: 50,
     rates: [[525, 15.22, 1.39], [550, 14.89, 1.52], [575, 14.78, 1.55], [600, 14.37, 1.54], [625, 14.32, 1.51]],
   },
 };

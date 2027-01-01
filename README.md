@@ -44,7 +44,7 @@ The solar yield works out to 1,412 kWh per kWp a year from NASA's 2001–2025 av
 ## Run it
 
 ```bash
-npm test              # 8 tests, no dependencies
+npm test              # 9 tests, no dependencies
 npm run benchmark     # writes results/case-study.json
 npm run build         # copies site, engine and data into dist/ for static hosting
 npx serve dist        # or any static server

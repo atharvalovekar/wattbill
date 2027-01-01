@@ -32,6 +32,7 @@
     "contractDemand": {
       "applies": true,
       "suggested": 140,
+      "heldByCategory": false,
       "saving": 729495
     },
     "powerFactor": {

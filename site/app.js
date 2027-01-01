@@ -17,20 +17,23 @@ const form = $("#bill");
 const catSel = form.elements.category;
 for (const [id, c] of Object.entries(CATEGORIES)) catSel.add(new Option(c.label, id));
 
-const SAMPLE_EXTRA = { "msedcl-ht-ia-dec-2025": { highestMD: 127 }, "msedcl-lt-vb-nov-2025": { highestMD: 2 } };
-let todOverride = null;
+// HT: the bill prints "75% of highest demand in the preceding 11 months" as 95 kVA, so the 12-month high is 127 kVA.
+// LT: the bill shows no 12-month history, so this month's reading is used.
+const SAMPLE_EXTRA = { "msedcl-ht-ia-dec-2025": { highestMD: 127 }, "msedcl-lt-vb-nov-2025": { highestMD: 1.28 } };
+let todOverride = null, toseOverride = null;
 
 function loadSample(key) {
   const s = samples.bills.find((b) => b.id === (key === "lt" ? "msedcl-lt-vb-nov-2025" : "msedcl-ht-ia-dec-2025"));
   const i = s.input;
-  form.category.value = i.category; form.month.value = i.month;
-  form.contractDemand.value = i.contractDemand; form.recordedMD.value = i.recordedMD;
-  form.highestMD.value = SAMPLE_EXTRA[s.id].highestMD; form.kWh.value = i.kWh; form.kVAh.value = i.kVAh;
+  form.elements.category.value = i.category; form.elements.month.value = i.month;
+  form.elements.contractDemand.value = i.contractDemand; form.elements.recordedMD.value = i.recordedMD;
+  form.elements.highestMD.value = SAMPLE_EXTRA[s.id].highestMD; form.elements.kWh.value = i.kWh; form.elements.kVAh.value = i.kVAh;
   const t = i.todKVAh || { night: 0, morning: 0, solar: 0, peak: 0 };
-  form.tod_night.value = t.night; form.tod_morning.value = t.morning; form.tod_solar.value = t.solar; form.tod_peak.value = t.peak;
-  form.facPaise.value = i.facPaise ?? 0; form.toseArea.value = i.toseArea || "other";
-  form.edPct.value = i.edPct != null ? i.edPct * 100 : "";
+  form.elements.tod_night.value = t.night; form.elements.tod_morning.value = t.morning; form.elements.tod_solar.value = t.solar; form.elements.tod_peak.value = t.peak;
+  form.elements.facPaise.value = i.facPaise ?? 0; form.elements.toseArea.value = i.toseArea || "other";
+  form.elements.edPct.value = i.edPct != null ? i.edPct * 100 : "";
   todOverride = i.todAmountOverride ?? null;
+  toseOverride = i.tosePaise ?? null;
   $("#tod-note").textContent = s.notes;
   document.querySelectorAll("[data-sample]").forEach((b) => b.classList.toggle("on", b.dataset.sample === key));
   if (key === "lt") { setVal("kWp", 5); }
@@ -51,6 +54,7 @@ function readBill() {
   };
   if (f.edPct.value !== "") bill.edPct = num(f.edPct.value) / 100;
   if (todOverride != null) bill.todAmountOverride = todOverride;
+  if (toseOverride != null) bill.tosePaise = toseOverride;
   return { bill, highestMD: num(f.highestMD.value, bill.recordedMD) };
 }
 
@@ -152,7 +156,7 @@ function render(recalcSize = false) {
   lv("cd").querySelector(".what").textContent = b.demandSetBy === "contract-floor"
     ? `MSEDCL bills at least ${Math.round(b.floorDemand / bill.contractDemand * 100)}% of your ${bill.contractDemand} kVA contract. Your meter's 12-month high is ${highestMD} kVA.`
     : `Your billed demand follows your meter, so the contract is not costing you extra.`;
-  lv("cd").querySelector(".worth").innerHTML = cd.applies ? `${inr(cd.saving)} a year <small>· apply for ${cd.suggested} kVA</small>` : `<span class="off">No saving at this headroom.</span>`;
+  lv("cd").querySelector(".worth").innerHTML = cd.applies ? `${inr(cd.saving)} a year <small>· apply for ${cd.suggested} kVA${cd.heldByCategory ? ", the lowest this category allows" : ""}</small>` : `<span class="off">No saving at this headroom.</span>`;
   lv("pf").querySelector(".what").textContent = `Your power factor is ${(bill.kWh / bill.kVAh).toFixed(3)}. HT and large LT bills are charged per kVAh, so every bit of reactive power is billed like energy.`;
   lv("pf").querySelector(".worth").innerHTML = pf.applies ? `${inr(pf.saving)} a year <small>· before the cost of capacitors</small>` : `<span class="off">Already at or above target.</span>`;
   lv("tod").querySelector(".what").textContent = `Peak hours cost +25% of the energy charge; solar hours get 15–30% off, depending on the month and year.`;
@@ -181,7 +185,7 @@ $("#srclist").innerHTML = [
   "Grid support charge default: The Hitavada, 28 Mar 2026 (₹1.42 HT, ₹1.96 LT, reported)",
 ].map((s) => `<li>${s}</li>`).join("");
 
-form.addEventListener("input", () => render(false));
+form.addEventListener("input", (e) => { if (e.target.name === "toseArea") toseOverride = null; render(false); });
 document.querySelectorAll(".lever input").forEach((el) => el.addEventListener("input", () => render(false)));
 $("#bestsize").addEventListener("click", () => render(true));
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => loadSample(b.dataset.sample)));

@@ -1,5 +1,5 @@
 import { computeBill } from "./engine.js";
-import { TOD_SLOTS } from "./tariffs.js";
+import { TOD_SLOTS, CATEGORIES } from "./tariffs.js";
 
 const r0 = (x) => Math.round(x);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -29,10 +29,12 @@ export function annualCost(bill, startMonth) {
 /** Lever 1: right-size contract demand when the 75%/40% floor sets the billed demand. */
 export function contractDemandLever(bill, startMonth, highestMD12m, headroom = 0.10) {
   const base = annualCost(bill, startMonth);
-  const suggested = Math.ceil(highestMD12m * (1 + headroom));
+  // A category defined by load size ("above 20 kW") keeps its floor; going lower would change the category.
+  const minDemand = CATEGORIES[bill.category].minDemand || 0;
+  const suggested = Math.max(Math.ceil(highestMD12m * (1 + headroom)), minDemand);
   if (suggested >= bill.contractDemand) return { applies: false, suggested: bill.contractDemand, saving: 0 };
   const after = annualCost({ ...bill, contractDemand: suggested }, startMonth);
-  return { applies: true, suggested, saving: r0(base - after) };
+  return { applies: true, suggested, heldByCategory: suggested === minDemand && minDemand > 0, saving: r0(base - after) };
 }
 
 /** Lever 2: improve power factor (kVAh billing charges for reactive draw). */
