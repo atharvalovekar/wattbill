@@ -23,8 +23,12 @@ main{padding-bottom:8px}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px}
 .grid .wide{grid-column:span 2}
-label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px;color:var(--ink)}
-label small,legend small{font-weight:400;color:var(--ink3)}
+label{display:block;font-weight:500;font-size:14px;line-height:1.35;color:var(--ink)}
+label>input,label>select{display:block;margin-top:7px}
+label small,legend small{font-weight:400;color:var(--ink3);margin-left:4px}
+.grid{align-items:end}
+.lever label,.controls label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.lever label>input,.controls label>input{flex:1 0 100%;margin-top:4px}
 input,select{width:100%;font:15px var(--mono);min-height:44px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);min-width:0;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
 fieldset.tod{grid-column:span 4;min-width:0;margin:0;border:1px solid var(--rule);border-radius:var(--r-inner);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 16px}

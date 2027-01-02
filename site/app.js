@@ -108,7 +108,7 @@ function dial(bill) {
     const a = (h / 24) * 2 * Math.PI;
     out += `<text x="${cx + 116 * Math.sin(a)}" y="${cy - 116 * Math.cos(a) + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" style="fill:var(--ink2)">${String(h).padStart(2, "0")}</text>`;
   }
-  out += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" style="fill:var(--ink)">${Math.round((bill.todKVAh.peak || 0) / total * 100)}%</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" style="fill:var(--ink2)">of ToD units in peak</text>`;
+  out += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" style="fill:var(--ink)">${Math.round((bill.todKVAh.peak || 0) / total * 100)}%</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" style="fill:var(--ink2)">of ToD units in peak</text>`;
   svg.innerHTML = out;
 }
 
