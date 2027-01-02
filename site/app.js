@@ -80,12 +80,12 @@ function renderLeaks(bill) {
     ? ls.map((l) => `<div class="leak"><h4>${l.title}<span>${inr(l.amount)}</span></h4><p>${l.detail}</p></div>`).join("")
     : `<p class="none">Nothing obvious on this bill.</p>`;
   const css = CSS_RS_PER_KWH["2026-27"][bill.category];
-  if (css) $("#leaks").insertAdjacentHTML("beforeend", `<div class="leak" style="border-color:var(--ink-2);background:var(--paper-2)"><h4>Open access is not free<span>₹${css}/kWh</span></h4><p>Green power bought through open access still pays MERC's cross-subsidy surcharge for FY 2026-27, before wheeling and other charges.</p></div>`);
+  if (css) $("#leaks").insertAdjacentHTML("beforeend", `<div class="leak" style="border-color:var(--ink3);background:var(--surface)"><h4>Open access is not free<span>₹${css}/kWh</span></h4><p>Green power bought through open access still pays MERC's cross-subsidy surcharge for FY 2026-27, before wheeling and other charges.</p></div>`);
 }
 
 function dial(bill) {
   const svg = $("#dial"); const cx = 120, cy = 120, R = 100;
-  const colors = { night: "#2b3550", morning: "#8b93a5", solar: "#e8a10c", peak: "#b8471b" };
+  const colors = { night: "var(--tod-night)", morning: "var(--tod-morning)", solar: "var(--acc)", peak: "var(--bad)" };
   const arc = (a0, a1, r, w) => {
     const p = (a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
     const [x0, y0] = p(a0), [x1, y1] = p(a1);
@@ -97,18 +97,18 @@ function dial(bill) {
   let out = "";
   for (const s of TOD_SLOTS) {
     const a0 = (s.start / 24) * 2 * Math.PI, a1 = (s.end / 24) * 2 * Math.PI - 0.02;
-    out += arc(a0, a1, R, 14) + ` stroke="${colors[s.id]}"/>`;
+    out += arc(a0, a1, R, 14) + ` style="stroke:${colors[s.id]}"/>`;
     const share = (bill.todKVAh[s.id] || 0) / total;
-    out += arc(a0, a0 + Math.max(0.02, (a1 - a0) * Math.min(1, share * 2.5)), R - 22, 18) + ` stroke="${colors[s.id]}" opacity=".35"/>`;
+    out += arc(a0, a0 + Math.max(0.02, (a1 - a0) * Math.min(1, share * 2.5)), R - 22, 18) + ` style="stroke:${colors[s.id]}" opacity=".35"/>`;
     const mid = (a0 + a1) / 2, pct = todPct(s.id, fyi, m, kind);
     const tx = cx + (R + 0) * Math.sin(mid) * 0.55, ty = cy - (R) * Math.cos(mid) * 0.55;
-    out += `<text x="${tx}" y="${ty}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${colors[s.id]}">${pct === 0 ? "±0" : (pct > 0 ? "+" : "") + Math.round(pct * 100) + "%"}</text>`;
+    out += `<text x="${tx}" y="${ty}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:${colors[s.id]}">${pct === 0 ? "±0" : (pct > 0 ? "+" : "") + Math.round(pct * 100) + "%"}</text>`;
   }
   for (const h of [0, 6, 12, 18]) {
     const a = (h / 24) * 2 * Math.PI;
-    out += `<text x="${cx + 116 * Math.sin(a)}" y="${cy - 116 * Math.cos(a) + 4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4a5262">${String(h).padStart(2, "0")}</text>`;
+    out += `<text x="${cx + 116 * Math.sin(a)}" y="${cy - 116 * Math.cos(a) + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" style="fill:var(--ink2)">${String(h).padStart(2, "0")}</text>`;
   }
-  out += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Fraunces" font-size="18" font-weight="700" fill="#1b2230">${Math.round((bill.todKVAh.peak || 0) / total * 100)}%</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#4a5262">of ToD units in peak</text>`;
+  out += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" style="fill:var(--ink)">${Math.round((bill.todKVAh.peak || 0) / total * 100)}%</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" style="fill:var(--ink2)">of ToD units in peak</text>`;
   svg.innerHTML = out;
 }
 
@@ -116,15 +116,15 @@ function solarChart(rows) {
   const svg = $("#solarchart"); const W = 520, H = 220, pad = 34;
   const max = Math.max(...rows.map((r) => Math.max(r.gen, r.solarUse)), 1);
   const bw = (W - pad * 2) / rows.length;
-  let s = `<line x1="${pad}" y1="${H - pad}" x2="${W - 10}" y2="${H - pad}" stroke="#d6cdbb"/>`;
+  let s = `<line x1="${pad}" y1="${H - pad}" x2="${W - 10}" y2="${H - pad}" style="stroke:var(--rule)"/>`;
   rows.forEach((r, i) => {
     const x = pad + i * bw; const h = (r.gen / max) * (H - pad * 2); const u = (r.solarUse / max) * (H - pad * 2);
-    s += `<rect x="${x + 4}" y="${H - pad - h}" width="${bw - 8}" height="${h}" rx="3" fill="#e8a10c" opacity=".85"><title>${r.month}: ${r.gen} kWh generated</title></rect>`;
-    s += `<line x1="${x + 2}" x2="${x + bw - 2}" y1="${H - pad - u}" y2="${H - pad - u}" stroke="#1b2230" stroke-width="2.5"/>`;
-    s += `<text x="${x + bw / 2}" y="${H - pad + 14}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4a5262">${MONTHS[Number(r.month.split("-")[1]) - 1].slice(0, 1)}</text>`;
+    s += `<rect x="${x + 4}" y="${H - pad - h}" width="${bw - 8}" height="${h}" rx="3" style="fill:var(--acc)" opacity=".85"><title>${r.month}: ${r.gen} kWh generated</title></rect>`;
+    s += `<line x1="${x + 2}" x2="${x + bw - 2}" y1="${H - pad - u}" y2="${H - pad - u}" style="stroke:var(--ink)" stroke-width="2.5"/>`;
+    s += `<text x="${x + bw / 2}" y="${H - pad + 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" style="fill:var(--ink2)">${MONTHS[Number(r.month.split("-")[1]) - 1].slice(0, 1)}</text>`;
   });
-  s += `<rect x="${pad}" y="8" width="10" height="10" fill="#e8a10c"/><text x="${pad + 16}" y="17" font-size="11" font-family="IBM Plex Sans" fill="#4a5262">solar generated (NASA POWER sunshine)</text>`;
-  s += `<line x1="${pad + 250}" x2="${pad + 262}" y1="13" y2="13" stroke="#1b2230" stroke-width="2.5"/><text x="${pad + 268}" y="17" font-size="11" font-family="IBM Plex Sans" fill="#4a5262">your use in 09:00–17:00</text>`;
+  s += `<rect x="${pad}" y="8" width="10" height="10" style="fill:var(--acc)"/><text x="${pad + 16}" y="17" font-size="11" font-family="Inter, sans-serif" style="fill:var(--ink2)">solar generated (NASA POWER sunshine)</text>`;
+  s += `<line x1="${pad + 250}" x2="${pad + 262}" y1="13" y2="13" style="stroke:var(--ink)" stroke-width="2.5"/><text x="${pad + 268}" y="17" font-size="11" font-family="Inter, sans-serif" style="fill:var(--ink2)">your use in 09:00–17:00</text>`;
   svg.innerHTML = s;
 }
 
