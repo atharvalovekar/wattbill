@@ -87,3 +87,5 @@ input[type=range]{accent-color:var(--acc);padding:0;min-height:0;border:none;bac
 @media (max-width:560px){.total-band{grid-template-columns:minmax(0,1fr)}.total-band>div+div{border-left:0;border-top:1px solid color-mix(in srgb,var(--panel-ink) 12%,transparent)}}
 @media (max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.grid .wide,fieldset.tod{grid-column:span 1}}
 @media print{.ds-header,.samples,.lever input,#bestsize,.ds-footer{display:none}.panel{box-shadow:none;break-inside:avoid}}
+
+.hint .fy{display:inline}.hint .fy select{display:inline-block;width:auto;margin:0 2px;padding:2px 8px;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;min-height:32px}

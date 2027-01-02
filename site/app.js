@@ -144,7 +144,7 @@ function render(recalcSize = false) {
   const b = computeBill(bill);
   receipt(b, bill); renderLeaks(bill); dial(bill);
 
-  const start = bill.month; const clean = { ...bill }; delete clean.todAmountOverride;
+  const start = $("[name=fy]").value; const clean = { ...bill }; delete clean.todAmountOverride;
   const headroom = num($("[name=headroom]").value) / 100, targetPF = num($("[name=targetPF]").value), peakShare = num($("[name=peakShare]").value) / 100;
   let cd, pf, tod;
   try {
@@ -187,6 +187,7 @@ $("#srclist").innerHTML = [
 
 form.addEventListener("input", (e) => { if (e.target.name === "toseArea") toseOverride = null; render(false); });
 document.querySelectorAll(".lever input").forEach((el) => el.addEventListener("input", () => render(false)));
+$("[name=fy]").addEventListener("change", () => render(true));
 $("#bestsize").addEventListener("click", () => render(true));
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => loadSample(b.dataset.sample)));
 loadSample("ht");
